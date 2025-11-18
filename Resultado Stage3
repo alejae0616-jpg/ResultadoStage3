@@ -1,0 +1,29 @@
+<h3>Code Used for RDD Verification in Apache Spark (Google Colab)</h3>
+<pre><code>from pyspark import SparkContext
+
+# Create Spark Context
+sc = SparkContext("local[*]", "RDDVerification")
+
+# WordCount results obtained from Hadoop
+data = [
+    ("Assistants", 62),
+    ("Automation", 2),
+    ("Learning", 5),
+    ("Predictive", 54),
+    ("Processing", 8),
+    ("Recognition", 4),
+    ("Recommendation", 16),
+    ("Robotics", 61),
+    ("Speech", 18),
+    ("Vision", 66),
+]
+
+# Create RDD
+rdd = sc.parallelize(data)
+
+# Show all results
+rdd_output = rdd.collect()
+rdd_output
+
+sc.stop()
+</code></pre>
